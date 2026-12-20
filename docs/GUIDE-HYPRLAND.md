@@ -180,6 +180,17 @@ sudo pacman -Syu
 
 - Le swap compressé (zram) est déjà actif : c’est bien pour votre machine.
 
+### Pokémon animés du bureau
+
+Pour éviter de redessiner tout le fond d’écran à chaque animation :
+
+- chaque Pokémon s’affiche dans sa propre petite fenêtre de 200×200 (au lieu du fond complet) ;
+- les animations utilisent des planches d’images PNG à la place des GIF, avec une horloge commune à 10 images/seconde ;
+- le flou inutile de ces petites fenêtres est désactivé (`blur = false` pour `quickshell:pokemon` dans `rules.lua`). Le flou visible de la barre est conservé ;
+- l’apparence et les déplacements restent les mêmes, et un clic sur le Pokémon de la barre change toujours de Pokémon.
+
+Pistes non appliquées (à demander avant) : vider les caches (environ 3,8 Go) et installer `earlyoom` (paquet disponible dans `extra`).
+
 ## 7. En cas de problème
 
 Voir les erreurs Hyprland :

@@ -74,7 +74,7 @@ Variants {
         // Layer props
         screen: modelData
         exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: (GlobalStates.screenLocked && !scaleAnim.running) ? WlrLayer.Overlay : WlrLayer.Bottom
+        WlrLayershell.layer: (GlobalStates.screenLocked && !scaleAnim.running) ? WlrLayer.Overlay : WlrLayer.Background
         // WlrLayershell.layer: WlrLayer.Bottom
         WlrLayershell.namespace: "quickshell:background"
         anchors {
@@ -238,8 +238,6 @@ Variants {
                 readonly property real wallpaperTotalOffsetY: wallpaper.y - baseWallpaperOffsetY
             PcStatsWidget {}
             MusicWidget {}
-            WalkingPokemon { pokeId: 249; speed: 1.4; x: 300; areaWidth: bgRoot.screen.width; areaHeight: bgRoot.screen.height }
-            WalkingPokemon { pokeId: 384; speed: 0.9; x: 900; dir: -1; areaWidth: bgRoot.screen.width; areaHeight: bgRoot.screen.height }
             WeatherCard {}
                 readonly property bool locked: GlobalStates.screenLocked
                 x: wallpaperTotalOffsetX * parallaxFactor * !locked

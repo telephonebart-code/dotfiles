@@ -1,4 +1,5 @@
 import QtQuick
+import qs.modules.common.widgets
 
 Item {
     id: root
@@ -8,14 +9,13 @@ Item {
     implicitWidth: 44
     implicitHeight: 34
 
-    AnimatedImage {
+    PokemonGif {
         anchors.centerIn: parent
         width: 40
         height: 30
-        fillMode: Image.PreserveAspectFit
         smooth: false
         playing: true
-        source: Qt.resolvedUrl("../../../assets/pokemon/" + root.ids[root.index] + ".gif")
+        pokeId: root.ids[root.index]
     }
 
     // Un clic sur le sprite passe au Pokémon suivant
