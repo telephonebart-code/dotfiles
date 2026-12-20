@@ -116,6 +116,13 @@ Elle permet :
 - d’**appairer** un nouvel appareil ;
 - d’afficher le **niveau de batterie** quand l’appareil le transmet.
 
+Son icône personnalisée (rune Bluetooth blanche sur carré arrondi dégradé rose → violet) est installée dans `~/.local/share/icons/hicolor/` :
+
+- `scalable/apps/bluetooth-manager.svg` (vectoriel, toutes tailles)
+- `512x512/apps/bluetooth-manager.png` et tailles 256, 128, 64, 48, 32
+
+Pour la modifier, il suffit d’éditer le fichier SVG puis de le reconvertir avec `rsvg-convert`.
+
 ## 5. Raccourcis utiles
 
 | Raccourci | Action |
@@ -180,6 +187,7 @@ qs -c ii &
   - `theme_color.py` : fenêtre graphique
   - `apply_theme.py` : script qui applique la couleur
 - Interface Bluetooth : `~/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py`
+- Icône Bluetooth personnalisée : `~/.local/share/icons/hicolor/{scalable,512x512,256x256,128x128,64x64,48x48,32x32}/apps/bluetooth-manager.*`
 - Lanceurs : `~/.local/share/applications/theme-color.desktop` et `bluetooth-manager.desktop`
 - Réglages Quickshell : `~/.config/illogical-impulse/config.json`
 - Thème généré : `~/.local/state/quickshell/user/generated/`

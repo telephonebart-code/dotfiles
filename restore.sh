@@ -50,6 +50,15 @@ for desktop in "$HERE"/local/share/applications/*.desktop; do
     echo "Restauré : $dest"
 done
 
+if [ -d "$HERE/local/share/icons" ]; then
+    mkdir -p "$HOME/.local/share/icons"
+    cp -a "$HERE/local/share/icons/." "$HOME/.local/share/icons/"
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
+    fi
+    echo "Restauré : icônes dans $HOME/.local/share/icons"
+fi
+
 chmod +x "$HOME/.config/hypr/custom/theme-color/theme_color.py" \
          "$HOME/.config/hypr/custom/theme-color/apply_theme.py" \
          "$HOME/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py" 2>/dev/null || true

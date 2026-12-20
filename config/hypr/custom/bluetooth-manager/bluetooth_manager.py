@@ -100,6 +100,7 @@ def get_managed_objects():
 class BluetoothWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Bluetooth")
+        self.set_icon_name("bluetooth-manager")
         self.set_default_size(580, 680)
         self.set_resizable(True)
 
@@ -120,6 +121,10 @@ class BluetoothWindow(Adw.ApplicationWindow):
         self.refresh_button.set_tooltip_text("Actualiser")
         self.refresh_button.connect("clicked", lambda *_: self.refresh(force=True))
         header.pack_end(self.refresh_button)
+        app_icon = Gtk.Image.new_from_icon_name("bluetooth-manager")
+        app_icon.set_pixel_size(22)
+        app_icon.set_margin_start(6)
+        header.pack_start(app_icon)
 
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(header)
