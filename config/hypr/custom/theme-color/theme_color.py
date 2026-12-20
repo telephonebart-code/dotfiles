@@ -76,6 +76,7 @@ def rounded_rect(cr, x, y, w, h, r):
 class ThemeColorWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Couleur du thème")
+        self.set_icon_name("theme-color")
         self.set_default_size(560, 640)
         self.set_resizable(False)
         self._updating = False
@@ -93,6 +94,10 @@ class ThemeColorWindow(Adw.ApplicationWindow):
                 subtitle="Barre, fenêtres, widgets et applications",
             )
         )
+        app_icon = Gtk.Image.new_from_icon_name("theme-color")
+        app_icon.set_pixel_size(22)
+        app_icon.set_margin_start(6)
+        header.pack_start(app_icon)
 
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(header)
@@ -356,7 +361,7 @@ class ThemeColorWindow(Adw.ApplicationWindow):
 
 class ThemeColorApp(Adw.Application):
     def __init__(self):
-        super().__init__(application_id="org.eteled.ThemeColor", flags=0)
+        super().__init__(application_id="org.bart.ThemeColor", flags=0)
 
     def do_activate(self):
         Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.PREFER_DARK)

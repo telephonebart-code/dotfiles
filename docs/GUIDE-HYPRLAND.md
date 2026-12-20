@@ -63,6 +63,11 @@ Dans la fenêtre :
 
 Le bouton **Couleur du fond d’écran** remet les couleurs générées depuis le fond d’écran.
 
+Son icône personnalisée (palette blanche sur carré arrondi dégradé rose → violet) est installée dans `~/.local/share/icons/hicolor/` :
+
+- `scalable/apps/theme-color.svg` (vectoriel, toutes tailles)
+- `512x512/apps/theme-color.png` et tailles 256, 128, 64, 48, 32
+
 **Ce qui est mis à jour automatiquement :**
 
 - `~/.config/hypr/custom/general.lua` : bordures active (dégradé couleur → complémentaire) et inactive ;
@@ -188,6 +193,7 @@ qs -c ii &
   - `apply_theme.py` : script qui applique la couleur
 - Interface Bluetooth : `~/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py`
 - Icône Bluetooth personnalisée : `~/.local/share/icons/hicolor/{scalable,512x512,256x256,128x128,64x64,48x48,32x32}/apps/bluetooth-manager.*`
+- Icône Couleur du thème personnalisée : `~/.local/share/icons/hicolor/{scalable,512x512,256x256,128x128,64x64,48x48,32x32}/apps/theme-color.*`
 - Lanceurs : `~/.local/share/applications/theme-color.desktop` et `bluetooth-manager.desktop`
 - Réglages Quickshell : `~/.config/illogical-impulse/config.json`
 - Thème généré : `~/.local/state/quickshell/user/generated/`
