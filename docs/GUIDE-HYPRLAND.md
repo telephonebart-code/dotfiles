@@ -1,0 +1,165 @@
+# Guide Hyprland — améliorations appliquées
+
+## 1. Ce qui a été modifié
+
+Fichier modifié : `~/.config/hypr/custom/general.lua`
+
+Sauvegarde disponible : `~/.config/hypr/custom/general.lua.bak`
+
+Changements :
+
+- **Bordure des fenêtres** :
+  - fenêtre active : dégradé rose → violet, bien visible ;
+  - fenêtre inactive : même teinte mais très discrète.
+- **Espacement** : un peu plus d’air autour des fenêtres (`gaps_in = 5`, `gaps_out = 8`).
+- **Flou** : réduit à 2 passes et taille 7 pour alléger le GPU Intel HD 620.
+- **Pavé tactile** : clic en tapotant et glisser en tapotant activés explicitement.
+
+Aucune erreur de configuration après rechargement.
+
+## 2. Appliquer / recharger
+
+Après une modification de fichier :
+
+```bash
+hyprctl reload
+```
+
+Vérifier qu’il n’y a pas d’erreur :
+
+```bash
+hyprctl configerrors
+```
+
+Si la commande n’affiche rien, tout va bien.
+
+## 3. Revenir à l’ancienne version
+
+```bash
+cp ~/.config/hypr/custom/general.lua.bak ~/.config/hypr/custom/general.lua
+hyprctl reload
+```
+
+## 4. Changer la couleur du thème (interface graphique)
+
+Une petite application permet de changer la couleur d’accent de tout le bureau
+(barre, bordures Hyprland, widgets Quickshell, terminal Kitty/opencode, btop).
+
+**Ouvrir l’interface :**
+
+- raccourci clavier : `Super + Alt + C` ;
+- ou lanceur d’applications → **Couleur du thème** ;
+- ou en terminal :
+
+```bash
+~/.config/hypr/custom/theme-color/theme_color.py
+```
+
+Dans la fenêtre :
+
+1. cliquez sur une **couleur rapide** (rose, violet, bleu, cyan, vert, orange, rouge, jaune) ;
+2. ou saisissez un code hexadécimal `#RRGGBB` / utilisez le sélecteur de couleur ;
+3. cliquez sur **Appliquer la couleur**.
+
+Le bouton **Couleur du fond d’écran** remet les couleurs générées depuis le fond d’écran.
+
+**Ce qui est mis à jour automatiquement :**
+
+- `~/.config/hypr/custom/general.lua` : bordures active (dégradé couleur → complémentaire) et inactive ;
+- `~/.config/illogical-impulse/config.json` : couleur d’accent Quickshell ;
+- palette matugen / `colors.json` (mode sombre) pour les applications ;
+- `~/.config/kitty/kitty.conf` : curseur, sélection, onglets, couleur magenta (opencode) ;
+- `~/.config/btop/themes/rose.theme` : thème btop.
+
+Chaque fichier modifié est sauvegardé automatiquement en `.bak.ANNEE-MOIS-JOUR-HEURE-MINUTE-SECONDE`.
+Hyprland est rechargé tout seul et Kitty se met à jour à chaud.
+
+> **Note btop :** btop ne relit pas son thème à chaud. S’il est déjà ouvert,
+> fermez-le et relancez-le pour voir la nouvelle couleur.
+
+### Modifier les couleurs à la main (sans interface)
+
+Dans `~/.config/hypr/custom/general.lua` :
+
+```lua
+active_border = { colors = { "rgba(FA25CBff)", "rgba(9F43FBff)" }, angle = 45 },
+inactive_border = "rgba(FA25CB33)",
+```
+
+- `FA25CB` = rose actuel.
+- `9F43FB` = violet/complémentaire actuel.
+- Les deux derniers caractères sont la transparence : `ff` = opaque, `33` = très transparent.
+
+Après modification :
+
+```bash
+hyprctl reload
+```
+
+## 5. Raccourcis utiles
+
+| Raccourci | Action |
+|---|---|
+| `Super + Alt + C` | Changer la couleur du thème |
+| `Super + Return` | Terminal |
+| `Super + E` | Gestionnaire de fichiers |
+| `Super + W` | Navigateur |
+| `Super + Q` | Fermer la fenêtre |
+| `Super + Tab` | Vue d’ensemble |
+| `Super + V` | Historique du presse-papiers |
+| `Super + J` | Afficher / masquer la barre |
+| `Ctrl + Super + T` | Changer le fond d’écran |
+| `Super + Shift + S` | Capture d’écran d’une zone |
+| `Super + L` | Verrouiller la session |
+| `Ctrl + Alt + Suppr` | Menu session |
+| `Ctrl + Super + R` | Redémarrer les widgets Quickshell |
+
+## 6. Performances
+
+Votre PC a 3,6 Go de RAM et un GPU Intel HD 620. Le flou a déjà été allégé.
+
+Conseils simples :
+
+- Fermer les onglets Firefox inutilisés (21 processus de contenu étaient ouverts).
+- Éviter de lancer plusieurs navigateurs en même temps.
+- Mettre à jour le système régulièrement :
+
+```bash
+sudo pacman -Syu
+```
+
+- Le swap compressé (zram) est déjà actif : c’est bien pour votre machine.
+
+## 7. En cas de problème
+
+Voir les erreurs Hyprland :
+
+```bash
+hyprctl configerrors
+```
+
+Voir les logs récents :
+
+```bash
+journalctl --user -b --no-pager | tail -100
+```
+
+Redémarrer uniquement les widgets :
+
+```bash
+killall qs quickshell
+qs -c ii &
+```
+
+## 8. Fichiers importants
+
+- Configuration Hyprland : `~/.config/hypr/`
+- Réglages personnels : `~/.config/hypr/custom/`
+- Interface de couleur : `~/.config/hypr/custom/theme-color/`
+  - `theme_color.py` : fenêtre graphique
+  - `apply_theme.py` : script qui applique la couleur
+- Lanceur : `~/.local/share/applications/theme-color.desktop`
+- Réglages Quickshell : `~/.config/illogical-impulse/config.json`
+- Thème généré : `~/.local/state/quickshell/user/generated/`
+- Thème btop : `~/.config/btop/themes/rose.theme`
+- Couleurs Kitty : `~/.config/kitty/kitty.conf`

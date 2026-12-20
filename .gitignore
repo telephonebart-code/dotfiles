@@ -1,0 +1,15 @@
+# Fichiers à ne jamais versionner
+*.bak
+*.bak.*
+__pycache__/
+*.pyc
+.env
+service.json
+*secret*
+*token*
+*password*
+config/fish/fish_variables
+
+# Caches / données locales
+.cache/
+*.log

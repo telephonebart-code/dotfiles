@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Couleur du thème
+Comment=Changer la couleur d'accent de Hyprland et du bureau
+Exec=/home/UTILISATEUR/.config/hypr/custom/theme-color/theme_color.py
+Icon=preferences-color-symbolic
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=true
