@@ -128,6 +128,23 @@ Son icône personnalisée (rune Bluetooth blanche sur carré arrondi dégradé r
 
 Pour la modifier, il suffit d’éditer le fichier SVG puis de le reconvertir avec `rsvg-convert`.
 
+### Déplacer les widgets du bureau
+
+Tous les widgets du bureau sont déplaçables à la souris :
+
+- l’horloge ;
+- la pastille météo ;
+- la carte météo détaillée ;
+- les statistiques du PC (processeur, mémoire, batterie) ;
+- le lecteur de musique.
+
+**Comment faire :** maintenir le clic gauche enfoncé sur le widget, le faire glisser, puis relâcher. La position est enregistrée automatiquement et conservée après un redémarrage de Quickshell.
+
+Les positions sont stockées dans :
+
+- `~/.config/illogical-impulse/config.json` pour l’horloge et la pastille météo ;
+- `~/.config/illogical-impulse/widget-positions.json` pour la carte météo, les statistiques et la musique.
+
 ## 5. Raccourcis utiles
 
 | Raccourci | Action |
@@ -196,6 +213,7 @@ qs -c ii &
 - Icône Couleur du thème personnalisée : `~/.local/share/icons/hicolor/{scalable,512x512,256x256,128x128,64x64,48x48,32x32}/apps/theme-color.*`
 - Lanceurs : `~/.local/share/applications/theme-color.desktop` et `bluetooth-manager.desktop`
 - Réglages Quickshell : `~/.config/illogical-impulse/config.json`
+- Positions des widgets personnalisés : `~/.config/illogical-impulse/widget-positions.json`
 - Thème généré : `~/.local/state/quickshell/user/generated/`
 - Thème btop : `~/.config/btop/themes/rose.theme`
 - Couleurs Kitty : `~/.config/kitty/kitty.conf`

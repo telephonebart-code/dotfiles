@@ -10,15 +10,20 @@ Item {
     property color accent: Appearance.colors.colPrimary
     property color dimColor: Appearance.colors.colOutline
     property string city: "Paris"
-    property real lat: 48.4469
-    property real lon: 1.4892
+    property real lat: 48.8566
+    property real lon: 2.3522
 
-    property var data: null
+    property var weatherData: null
     property var hours: []
     property real hMin: 0
     property real hMax: 1
     width: 300
     height: 390
+    readonly property bool hasSavedPos: WidgetPositions.positions.weatherCard.x >= 0
+    property real targetX: hasSavedPos ? WidgetPositions.positions.weatherCard.x : ((parent ? parent.width : 0) - width - 40)
+    property real targetY: WidgetPositions.positions.weatherCard.y
+    x: targetX
+    y: targetY
 
     readonly property var dayNames: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
 
@@ -39,7 +44,7 @@ Item {
     }
 
     function refresh() {
-        const w = root.data
+        const w = root.weatherData
         if (!w) return
         const from = w.current.time.slice(0, 13) + ":00"
         let start = w.hourly.time.findIndex(t => t >= from)
@@ -55,7 +60,7 @@ Item {
         root.hours = list
     }
 
-    readonly property var cur: data ? data.current : null
+    readonly property var cur: weatherData ? weatherData.current : null
     readonly property var desc: cur ? describe(cur.weather_code, cur.is_day === 1) : ["Chargement…", "cloud"]
 
     Rectangle {
@@ -170,7 +175,7 @@ Item {
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Appearance.colors.colPrimaryContainer }
 
         Repeater {
-            model: root.data ? 5 : 0
+            model: root.weatherData ? 5 : 0
             delegate: RowLayout {
                 id: drow
                 required property int index
@@ -180,29 +185,29 @@ Item {
 
                 Text {
                     Layout.preferredWidth: 42
-                    text: root.dayNames[new Date(root.data.daily.time[drow.di] + "T12:00:00").getDay()]
+                    text: root.dayNames[new Date(root.weatherData.daily.time[drow.di] + "T12:00:00").getDay()]
                     color: "white"
                     font.pixelSize: 13
                 }
                 MaterialSymbol {
-                    text: root.describe(root.data.daily.weather_code[drow.di], true)[1]
+                    text: root.describe(root.weatherData.daily.weather_code[drow.di], true)[1]
                     iconSize: 20
                     color: root.accent
                 }
                 Text {
-                    text: root.data.daily.precipitation_probability_max[drow.di]
-                        ? root.data.daily.precipitation_probability_max[drow.di] + " %" : ""
+                    text: root.weatherData.daily.precipitation_probability_max[drow.di]
+                        ? root.weatherData.daily.precipitation_probability_max[drow.di] + " %" : ""
                     color: root.dimColor
                     font.pixelSize: 11
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: Math.round(root.data.daily.temperature_2m_min[drow.di]) + "°"
+                    text: Math.round(root.weatherData.daily.temperature_2m_min[drow.di]) + "°"
                     color: root.dimColor
                     font.pixelSize: 13
                 }
                 Text {
-                    text: Math.round(root.data.daily.temperature_2m_max[drow.di]) + "°"
+                    text: Math.round(root.weatherData.daily.temperature_2m_max[drow.di]) + "°"
                     color: "white"
                     font.pixelSize: 13
                     font.bold: true
@@ -227,7 +232,7 @@ Item {
                 try {
                     const parsed = JSON.parse(text)
                     if (parsed && parsed.current) {
-                        root.data = parsed
+                        root.weatherData = parsed
                         root.refresh()
                     }
                 } catch (e) {
@@ -251,5 +256,12 @@ Item {
     MouseArea {
         anchors.fill: parent
         drag.target: root
+        cursorShape: containsPress ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+        onReleased: {
+            root.targetX = root.x
+            root.targetY = root.y
+            WidgetPositions.positions.weatherCard.x = root.targetX
+            WidgetPositions.positions.weatherCard.y = root.targetY
+        }
     }
 }

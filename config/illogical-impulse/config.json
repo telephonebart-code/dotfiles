@@ -30,7 +30,7 @@
       "title": "Google Sans Flex"
     },
     "palette": {
-      "accentColor": "#25D0D0",
+      "accentColor": "#FFD60A",
       "type": "auto"
     },
     "transparency": {
@@ -111,7 +111,7 @@
           "vertical": false
         },
         "enable": true,
-        "placementStrategy": "leastBusy",
+        "placementStrategy": "free",
         "quote": {
           "enable": false,
           "text": "le jeton  jamais je trouverai, fou je deviendrai"
@@ -119,14 +119,14 @@
         "showOnlyWhenLocked": false,
         "style": "cookie",
         "styleLocked": "cookie",
-        "x": 235,
-        "y": 475
+        "x": 383.59765625,
+        "y": 645.62890625
       },
       "weather": {
         "enable": true,
         "placementStrategy": "free",
-        "x": 1489.9921875,
-        "y": 148.66796875
+        "x": 1106.640625,
+        "y": 657.74609375
       }
     }
   },

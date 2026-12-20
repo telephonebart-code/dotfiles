@@ -11,6 +11,10 @@ Item {
     property color accent: Appearance.colors.colPrimary
     width: 230
     height: 150
+    property real targetX: WidgetPositions.positions.pcStats.x
+    property real targetY: WidgetPositions.positions.pcStats.y
+    x: targetX
+    y: targetY
 
     Rectangle {
         anchors.fill: parent
@@ -99,5 +103,12 @@ Item {
     MouseArea {
         anchors.fill: parent
         drag.target: root
+        cursorShape: containsPress ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+        onReleased: {
+            root.targetX = root.x
+            root.targetY = root.y
+            WidgetPositions.positions.pcStats.x = root.targetX
+            WidgetPositions.positions.pcStats.y = root.targetY
+        }
     }
 }

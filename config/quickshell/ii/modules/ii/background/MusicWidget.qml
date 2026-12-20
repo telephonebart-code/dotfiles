@@ -9,6 +9,10 @@ Item {
     readonly property var player: Mpris.players.values.length > 0 ? Mpris.players.values[0] : null
     width: 230
     height: 100
+    property real targetX: WidgetPositions.positions.music.x
+    property real targetY: WidgetPositions.positions.music.y
+    x: targetX
+    y: targetY
 
     Rectangle {
         anchors.fill: parent
@@ -22,6 +26,13 @@ Item {
     MouseArea {
         anchors.fill: parent
         drag.target: root
+        cursorShape: containsPress ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+        onReleased: {
+            root.targetX = root.x
+            root.targetY = root.y
+            WidgetPositions.positions.music.x = root.targetX
+            WidgetPositions.positions.music.y = root.targetY
+        }
     }
 
     RowLayout {

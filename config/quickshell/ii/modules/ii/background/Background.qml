@@ -236,11 +236,11 @@ Variants {
                 readonly property real baseWallpaperOffsetY: (bgRoot.screen.height - wallpaper.height) / 2
                 readonly property real wallpaperTotalOffsetX: wallpaper.x - baseWallpaperOffsetX
                 readonly property real wallpaperTotalOffsetY: wallpaper.y - baseWallpaperOffsetY
-            PcStatsWidget { x: 40; y: 80 }
-            MusicWidget { x: 40; y: 250 }
+            PcStatsWidget {}
+            MusicWidget {}
             WalkingPokemon { pokeId: 249; speed: 1.4; x: 300; areaWidth: bgRoot.screen.width; areaHeight: bgRoot.screen.height }
             WalkingPokemon { pokeId: 384; speed: 0.9; x: 900; dir: -1; areaWidth: bgRoot.screen.width; areaHeight: bgRoot.screen.height }
-            WeatherCard { x: bgRoot.screen.width - 340; y: 320 }
+            WeatherCard {}
                 readonly property bool locked: GlobalStates.screenLocked
                 x: wallpaperTotalOffsetX * parallaxFactor * !locked
                 y: wallpaperTotalOffsetY * parallaxFactor * !locked
