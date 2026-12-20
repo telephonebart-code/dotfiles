@@ -96,11 +96,32 @@ Après modification :
 hyprctl reload
 ```
 
+### Gérer le Bluetooth (interface graphique)
+
+Une application dédiée permet de gérer le Bluetooth :
+
+- raccourci clavier : **`Super + Alt + B`** ;
+- ou lanceur d’applications → **Bluetooth** ;
+- ou en terminal :
+
+```bash
+~/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py
+```
+
+Elle permet :
+
+- d’**activer / désactiver** le Bluetooth avec l’interrupteur ;
+- de **rechercher des appareils** à proximité (recherche automatique arrêtée après 20 s) ;
+- de **connecter / déconnecter** les appareils appairés ;
+- d’**appairer** un nouvel appareil ;
+- d’afficher le **niveau de batterie** quand l’appareil le transmet.
+
 ## 5. Raccourcis utiles
 
 | Raccourci | Action |
 |---|---|
 | `Super + Alt + C` | Changer la couleur du thème |
+| `Super + Alt + B` | Gérer le Bluetooth |
 | `Super + Return` | Terminal |
 | `Super + E` | Gestionnaire de fichiers |
 | `Super + W` | Navigateur |
@@ -158,7 +179,8 @@ qs -c ii &
 - Interface de couleur : `~/.config/hypr/custom/theme-color/`
   - `theme_color.py` : fenêtre graphique
   - `apply_theme.py` : script qui applique la couleur
-- Lanceur : `~/.local/share/applications/theme-color.desktop`
+- Interface Bluetooth : `~/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py`
+- Lanceurs : `~/.local/share/applications/theme-color.desktop` et `bluetooth-manager.desktop`
 - Réglages Quickshell : `~/.config/illogical-impulse/config.json`
 - Thème généré : `~/.local/state/quickshell/user/generated/`
 - Thème btop : `~/.config/btop/themes/rose.theme`

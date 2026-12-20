@@ -41,15 +41,18 @@ replace_placeholder() {
 
 replace_placeholder "$HOME/.config/illogical-impulse/config.json"
 
-if [ -f "$HERE/local/share/applications/theme-color.desktop" ]; then
-    dest="$HOME/.local/share/applications/theme-color.desktop"
+for desktop in "$HERE"/local/share/applications/*.desktop; do
+    [ -f "$desktop" ] || continue
+    dest="$HOME/.local/share/applications/$(basename "$desktop")"
     backup_if_exists "$dest"
-    cp -a "$HERE/local/share/applications/theme-color.desktop" "$dest"
+    cp -a "$desktop" "$dest"
     replace_placeholder "$dest"
-    chmod +x "$HOME/.config/hypr/custom/theme-color/theme_color.py" \
-             "$HOME/.config/hypr/custom/theme-color/apply_theme.py" 2>/dev/null || true
     echo "Restauré : $dest"
-fi
+done
+
+chmod +x "$HOME/.config/hypr/custom/theme-color/theme_color.py" \
+         "$HOME/.config/hypr/custom/theme-color/apply_theme.py" \
+         "$HOME/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py" 2>/dev/null || true
 
 echo "Terminé. Pensez à régler votre ville dans les réglages météo (remplacée par Paris)."
 echo "Rechargez Hyprland avec : hyprctl reload"

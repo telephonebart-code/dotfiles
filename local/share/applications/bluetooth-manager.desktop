@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth
+Comment=Gérer les appareils Bluetooth (activer, rechercher, connecter)
+Exec=/home/UTILISATEUR/.config/hypr/custom/bluetooth-manager/bluetooth_manager.py
+Icon=bluetooth-active-symbolic
+Terminal=false
+Categories=Settings;HardwareSettings;Network;
+StartupNotify=true
